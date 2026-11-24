@@ -2,7 +2,7 @@ const Topic = require('../models/topics.js')
 
 class TopicsCtl {
     async find(ctx) {
-        ctx.body = await Topic.find(ctx)
+        ctx.body = await Topic.find()
     }
     async findById(ctx) {
         const { fields } = ctx.query
@@ -21,10 +21,11 @@ class TopicsCtl {
     }
 
     async update(ctx) {
+        console.log('update topics', ctx.request.body)
         ctx.verifyParams({
             name: { type: 'string', required: false },
             avatra_url: { type: 'string', required: false },
-            introducation: { type: 'string', required: false },
+            introduction: { type: 'string', required: false },
         })
         const topic = await Topic.findByIdAndUpdate(ctx.params.id, ctx.request.body)
         ctx.body = topic
