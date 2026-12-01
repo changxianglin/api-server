@@ -2,7 +2,10 @@ const Topic = require('../models/topics.js')
 
 class TopicsCtl {
     async find(ctx) {
-        ctx.body = await Topic.find()
+        const { pre_page = 3 } = ctx.query
+        const page = Math.max(ctx.query.page * 1, 1) - 1
+        const prePage = Math.max(pre_page * 1, 1)
+        ctx.body = await Topic.find().limit(prePage).skip(page * prePage)
     }
     async findById(ctx) {
         const { fields = '' } = ctx.query

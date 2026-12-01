@@ -4,7 +4,10 @@ const { secret } = require('../config.js')
 
 class UsersCtl {
     async find(ctx) {
-        ctx.body = await User.find()
+        const { pre_page = 3 } = ctx.query
+        const page = Math.max(ctx.query.page * 1, 1) - 1
+        const prePage = Math.max(pre_page * 1, 1)
+        ctx.body = await User.find().limit(prePage).skip(page * prePage)
     }
     async findById(ctx) {
         const { fields = '' } = ctx.request.query
