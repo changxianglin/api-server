@@ -15,6 +15,7 @@ class UsersCtl {
         const { fields = '' } = ctx.request.query
         const selectFields = fields.split(';').filter(f => f).map(f => ' +' + f).join()
         const user = await User.findById(ctx.params.id).select(selectFields)
+            .populate('following locations business employments.company employments.job educations.shcool educations.major')
         if(!user) { ctx.throw(404, 'unIncluded user')}
         ctx.body = user
     }
